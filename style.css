@@ -718,3 +718,65 @@ footer {
   }
 
 }
+
+
+/* =========================================
+   YEAR SELECTOR
+   ========================================= */
+
+.year-selector {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 5px 18px rgba(16, 24, 40, 0.05);
+}
+
+.year-button {
+  min-width: 94px;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.year-button:hover {
+  color: var(--primary);
+  background: #edf4ff;
+}
+
+.year-button.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  box-shadow: 0 5px 12px rgba(23, 54, 93, 0.2);
+}
+
+.dashboard-card.unavailable {
+  opacity: 0.62;
+  cursor: not-allowed;
+  filter: saturate(0.65);
+}
+
+.dashboard-card.unavailable:hover {
+  transform: none;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.07);
+}
+
+.dashboard-card.unavailable .status-dot {
+  background: #98a2b3;
+  box-shadow: 0 0 0 4px rgba(152, 162, 179, 0.12);
+}
+
+@media (max-width: 700px) {
+  .year-selector { margin-top: 18px; }
+  .year-button { min-width: 88px; padding: 10px 18px; }
+}
