@@ -44,8 +44,13 @@
       </h1>
 
       <p>
-        Chọn hệ thống bạn muốn truy cập
+        Chọn năm dữ liệu và hệ thống bạn muốn truy cập
       </p>
+
+      <div class="year-selector" role="group" aria-label="Chọn năm">
+        <button class="year-button active" type="button" data-year="2026" aria-pressed="true">2026</button>
+        <button class="year-button" type="button" data-year="2027" aria-pressed="false">2027</button>
+      </div>
 
     </div>
 
@@ -59,6 +64,9 @@
 
       <a
         class="dashboard-card blue"
+        data-dashboard="deposit"
+        data-link-2026="https://script.google.com/macros/s/AKfycbwzKHlRArkUlaBBtiNSZDsAZi3OYlAaq1t3ECssJo5jOmF89VuDFd2OdI1WmtGlqQ5f/exec"
+        data-link-2027=""
         href="https://script.google.com/macros/s/AKfycbwzKHlRArkUlaBBtiNSZDsAZi3OYlAaq1t3ECssJo5jOmF89VuDFd2OdI1WmtGlqQ5f/exec"
         target="_blank"
         rel="noopener noreferrer"
@@ -72,7 +80,7 @@
 
           <div class="status">
             <span class="status-dot"></span>
-            Online
+            <span class="status-label">Online</span>
           </div>
 
         </div>
@@ -111,6 +119,9 @@
 
       <a
         class="dashboard-card green"
+        data-dashboard="transactions"
+        data-link-2026="https://script.google.com/macros/s/AKfycbzkpy8_3PojvNGf9_wZrIJMKcQ9_U9ww3l7pcvQpRgL6_FIHA_hS9D_I20YQ3gFPXxVdw/exec"
+        data-link-2027=""
         href="https://script.google.com/macros/s/AKfycbzkpy8_3PojvNGf9_wZrIJMKcQ9_U9ww3l7pcvQpRgL6_FIHA_hS9D_I20YQ3gFPXxVdw/exec"
         target="_blank"
         rel="noopener noreferrer"
@@ -124,7 +135,7 @@
 
           <div class="status">
             <span class="status-dot"></span>
-            Online
+            <span class="status-label">Online</span>
           </div>
 
         </div>
@@ -182,6 +193,59 @@
 
 
   </main>
+
+  <script>
+    // Dán link Apps Script năm 2027 vào hai biến bên dưới khi đã triển khai.
+    const DASHBOARD_LINKS = {
+      2026: {
+        deposit: "https://script.google.com/macros/s/AKfycbwzKHlRArkUlaBBtiNSZDsAZi3OYlAaq1t3ECssJo5jOmF89VuDFd2OdI1WmtGlqQ5f/exec",
+        transactions: "https://script.google.com/macros/s/AKfycbzkpy8_3PojvNGf9_wZrIJMKcQ9_U9ww3l7pcvQpRgL6_FIHA_hS9D_I20YQ3gFPXxVdw/exec"
+      },
+      2027: {
+        deposit: "",       // Link Dashboard Cọc & Nợ năm 2027
+        transactions: ""  // Link Dashboard Giao Dịch năm 2027
+      }
+    };
+
+    const yearButtons = document.querySelectorAll(".year-button");
+    const dashboardCards = document.querySelectorAll("[data-dashboard]");
+
+    function selectYear(year) {
+      yearButtons.forEach(button => {
+        const selected = button.dataset.year === String(year);
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+
+      dashboardCards.forEach(card => {
+        const link = DASHBOARD_LINKS[year][card.dataset.dashboard] || "";
+        const statusLabel = card.querySelector(".status-label");
+        card.classList.toggle("unavailable", !link);
+        card.setAttribute("aria-disabled", String(!link));
+        if (link) {
+          card.href = link;
+          card.removeAttribute("tabindex");
+          statusLabel.textContent = "Online";
+        } else {
+          card.removeAttribute("href");
+          card.setAttribute("tabindex", "-1");
+          statusLabel.textContent = "Chưa cập nhật link";
+        }
+      });
+    }
+
+    yearButtons.forEach(button => {
+      button.addEventListener("click", () => selectYear(button.dataset.year));
+    });
+
+    dashboardCards.forEach(card => {
+      card.addEventListener("click", event => {
+        if (!card.hasAttribute("href")) event.preventDefault();
+      });
+    });
+
+    selectYear("2026");
+  </script>
 
 </body>
 </html>
